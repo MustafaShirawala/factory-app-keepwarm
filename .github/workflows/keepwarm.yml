@@ -11,5 +11,5 @@ jobs:
     steps:
       - name: Ping the app so Render and Neon stay awake
         run: |
-          curl -sS -o /dev/null -w "login=%{http_code} time=%{time_total}s\n" --max-time 90 https://factory-app-cgxn.onrender.com/login/
-          curl -sS -o /dev/null -w "healthz=%{http_code}\n" --max-time 90 https://factory-app-cgxn.onrender.com/healthz/
+          curl -fsS -o /dev/null -w "login=%{http_code} time=%{time_total}s\n" --max-time 120 https://factory-app-cgxn.onrender.com/login/
+          curl -fsS -o /dev/null -w "healthz=%{http_code}\n" --max-time 120 https://factory-app-cgxn.onrender.com/healthz/
